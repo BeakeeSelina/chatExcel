@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatExcel Reproduce</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">CE</div>
+          <div>
+            <h1>ChatExcel</h1>
+            <p>Reproduce MVP</p>
+          </div>
+        </div>
+
+        <div class="status-line">
+          <span id="apiStatusDot" class="status-dot"></span>
+          <span id="apiStatusText">检查服务中</span>
+        </div>
+
+        <div class="section-header">
+          <h2>项目</h2>
+          <button id="openUploadModalBtn" class="icon-button" type="button" title="上传表格文件" aria-label="上传表格文件">
+            <span aria-hidden="true">＋</span>
+          </button>
+        </div>
+        <div id="tableList" class="table-list" aria-live="polite"></div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">本地测试工作台</p>
+            <h2>项目问答工作台</h2>
+          </div>
+          <div class="topbar-actions">
+            <a class="ghost-link" href="/docs" target="_blank" rel="noreferrer">API 文档</a>
+            <button id="loadSelectedBtn" class="secondary-button" type="button">查看当前项目</button>
+          </div>
+        </header>
+
+        <section id="projectWorkspace" class="project-main-grid">
+          <article class="panel detail-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>项目数据结构与样本</h3>
+                <p id="selectedTableLabel">未选择项目</p>
+              </div>
+              <button id="refreshDetailBtn" class="icon-button" type="button" title="刷新当前表" aria-label="刷新当前表">
+                <span aria-hidden="true">↻</span>
+              </button>
+            </div>
+            <div id="tableMeta" class="meta-strip"></div>
+            <div class="split-output">
+              <div>
+                <h4>字段</h4>
+                <div id="columnsOutput" class="column-list"></div>
+              </div>
+              <div>
+                <h4>样本数据</h4>
+                <div id="sampleOutput" class="table-scroll"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="chatWorkspace" class="chat-workspace hidden-panel">
+          <article id="chatPanel" class="panel chat-panel hidden-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Chat 查询</h3>
+                <p id="currentSessionLabel">先选择项目并创建会话</p>
+              </div>
+            </div>
+            <div class="quick-actions" aria-label="快捷问题">
+              <button type="button" data-question="有多少行？">行数</button>
+              <button type="button" data-question="有哪些字段？">字段</button>
+              <button type="button" data-question="预览前 10 行">预览</button>
+              <button type="button" data-question="按产品统计销售额">汇总</button>
+            </div>
+            <form id="chatForm" class="chat-form">
+              <label class="field">
+                <span>问题</span>
+                <textarea id="chatQuestion" placeholder="例如：按产品统计销售额"></textarea>
+              </label>
+              <button class="primary-button" type="submit">发送</button>
+            </form>
+            <div id="chatOutput" class="result-box"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div id="uploadModal" class="modal-backdrop hidden-panel" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+      <div class="modal-panel">
+        <div class="panel-heading">
+          <div>
+            <h3 id="uploadModalTitle">上传表格文件</h3>
+            <p>上传后会创建一个新项目</p>
+          </div>
+          <button id="closeUploadModalBtn" class="icon-button" type="button" title="关闭" aria-label="关闭上传弹窗">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <form id="modalUploadForm" class="form-stack">
+          <label class="field">
+            <span>文件</span>
+            <input id="modalFileInput" name="file" type="file" accept=".xlsx,.xls,.csv,.tsv" />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>表名</span>
+              <input id="modalUploadTableName" name="table_name" type="text" placeholder="默认使用文件名" />
+            </label>
+            <label class="field">
+              <span>Sheet</span>
+              <input id="modalSheetName" name="sheet_name" type="text" placeholder="默认第一个" />
+            </label>
+          </div>
+          <button class="primary-button" type="submit">上传入库</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

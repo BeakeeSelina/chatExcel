@@ -1,0 +1,23 @@
+[project]
+name = "chatexcel-reproduce"
+version = "0.1.0"
+description = "ChatExcel reproduce MVP backend"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.115.0",
+    "openpyxl==3.1.5",
+    "pydantic==2.9.2",
+    "pydantic-settings==2.6.0",
+    "python-dotenv==1.0.1",
+    "python-multipart==0.0.20",
+    "sqlalchemy==2.0.35",
+    "uvicorn[standard]==0.32.0",
+    "xlrd==2.0.1",
+]
+
+[dependency-groups]
+dev = []
+
+[tool.uv]
+package = false
